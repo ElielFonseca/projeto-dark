@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum OperationStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  password     String
+  name         String
+  role         Role       @default(USER)
+  status       UserStatus @default(ACTIVE)
+  xp           Int        @default(0)
+  createdBy    String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  creator      User?       @relation("CreatedUsers", fields: [createdBy], references: [id])
+  createdUsers User[]      @relation("CreatedUsers")
+  operations   Operation[]
+}
+
+model Operation {
+  id                  String          @id @default(uuid())
+  title               String
+  description         String?
+  status              OperationStatus @default(PENDING)
+  xpInProgressAwarded Boolean         @default(false)
+  xpCompletedAwarded  Boolean         @default(false)
+  userId              String
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Env / secrets (nunca subir)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Build / cache
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs / OS / IDE
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
